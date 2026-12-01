@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html id="waterquest-site" lang="en-CA">
+<head>
+<style>@layer wq-responsive-priority;</style>
+<link rel="stylesheet" href="/assets/site-responsive-fit.css?v=20261109">
+<script defer src="/assets/site-responsive-fit.js?v=20261109"></script><style>@layer waterquest-cylinder-faq { html#waterquest-site #cylinder-faq .faq-q:is(:hover, :active, :focus, [aria-expanded="true"]), html#waterquest-site #cylinder-faq .faq-q:is(:hover, :active, :focus, [aria-expanded="true"]) h3 { color: #00c8d4 !important; } }</style><style id="wqs-experience-layer">@layer wqs-experience;</style><link href="/assets/newsletter-popup.css?v=20261021" rel="stylesheet">
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+
+
+
+
+
+
+
+
+
+<style>
+    :root {
+      --navy:         #0E284A;
+      --navy-mid:     #0D2044;
+      --navy-light:   #122954;
+      --aqua:         #00EEFF;
+      --aqua-glow:    #778FA8;
+      /* Cylinder accents use the shared WaterQuest aqua-blue. */
+      --force:        var(--aqua);
+      --force-glow:   #778FA8;
+      --orange:       #E87040;
+      --orange-glow:  rgba(232,112,64,0.12);
+      --silver:       #A8B8CC;
+      --silver-light: #D4E0EC;
+      --white:        #FFFFFF;
+      --body-text:    #C8D8E8;
+      --muted:        #ffffff;
+      --border:       rgba(168,184,204,0.18);
+      --border-aqua:  rgba(0,200,212,0.3);
+      --border-force: rgba(0,200,212,0.3);
+      --font-display: 'Avenir', 'Avenir Next', 'Nunito Sans', sans-serif;
+      --font-body:    'Nunito Sans', 'Segoe UI', system-ui, sans-serif;
+      --radius-sm: 6px; --radius-md: 12px; --radius-lg: 20px;
+      --shadow-glow:  0 0 40px rgba(0,200,212,0.18);
+      --max-width: 1240px; --section-pad: 96px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: var(--font-body); background: var(--navy); color:#FFFFFF; line-height: 1.7; overflow-x: hidden; }
+    a { color:inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    .label { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color:#00EEFF; }
+    h1,h2,h3,h4 { font-family: var(--font-display); font-weight: 900; line-height: 1.15; color:#FFFFFF; }
+    h1 { font-size: clamp(2.2rem,4.5vw,3.8rem); letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.8rem,3.2vw,2.8rem); letter-spacing: -0.02em; }
+    h3 { font-size: clamp(1.05rem,1.8vw,1.35rem); }
+    p  { color:#FFFFFF; font-size: 1.02rem; }
+    .text-aqua  { color:#00EEFF; }
+    .text-force { color:#00EEFF; }
+    .text-muted { color:#FFFFFF; }
+
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 0 32px; }
+    .section { padding: var(--section-pad) 0; }
+    .section-alt  { background: var(--navy-mid); }
+    .section-dark { background: var(--navy); }
+
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; border-radius: var(--radius-sm); font-family: var(--font-display); font-weight: 700; font-size: 0.88rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border: none; transition: all 0.25s ease; }
+    .btn-primary { background:#00616B; color:#FFFFFF; }
+    .btn-primary:hover { background:#00616B; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,200,212,0.4); }
+    .btn-outline { background: transparent; color:#00EEFF; border: 1.5px solid var(--border-aqua); }
+    .btn-outline:hover { background:#00616B; border-color: var(--aqua); }
+
+    /* NAV */
+    #nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: background 0.3s, backdrop-filter 0.3s; }
+    #nav.scrolled { background: rgba(10,22,40,0.93); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: var(--max-width); margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .nav-logo .logo-main { font-family: var(--font-display); font-weight: 900; font-size: 1.15rem; color:#FFFFFF; }
+    .nav-logo .logo-sub  { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color:#00EEFF; display: block; margin-top: 1px; }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { font-family: var(--font-display); font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color:#FFFFFF; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color:#00EEFF; }
+    .nav-cta { background:#00616B!important; color:#FFFFFF!important; padding: 9px 20px; border-radius: var(--radius-sm); }
+
+    /* BREADCRUMB */
+    .breadcrumb { padding: 88px 0 0; }
+    .breadcrumb-inner { max-width: var(--max-width); margin: 0 auto; padding: 16px 32px; display: flex; align-items: center; gap: 8px; }
+    .breadcrumb-inner a { font-size: 0.82rem; color:#FFFFFF; transition: color 0.2s; }
+    .breadcrumb-inner a:hover { color:#00EEFF; }
+    .breadcrumb-sep { font-size: 0.75rem; color:#FFFFFF; opacity:1; }
+    .breadcrumb-current { font-size: 0.82rem; color:#FFFFFF; }
+
+    /* BUBBLES */
+    .bubble-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+    .bubble { position: absolute; border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgba(0,200,212,0.55), rgba(0,200,212,0.08) 60%, transparent 80%); border: 1px solid rgba(0,200,212,0.2); opacity: 0; animation: bubble-rise linear infinite; }
+    @keyframes bubble-rise { 0%{transform:translateY(0) translateX(0) scale(1);opacity:0} 8%{opacity:0.5} 50%{transform:translateY(-50vh) translateX(var(--drift)) scale(0.88);opacity:0.25} 92%{opacity:0.08} 100%{transform:translateY(-108vh) translateX(calc(var(--drift)*1.4)) scale(0.45);opacity:0} }
+
+    /* REVEAL */
+    .reveal { opacity:0; transform:translateY(24px); transition:opacity 0.7s ease,transform 0.7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .reveal-left  { opacity:0; transform:translateX(-24px); transition:opacity 0.7s ease,transform 0.7s ease; }
+    .reveal-left.visible  { opacity:1; transform:translateX(0); }
+    .reveal-right { opacity:0; transform:translateX(24px); transition:opacity 0.7s ease,transform 0.7s ease; }
+    .reveal-right.visible { opacity:1; transform:translateX(0); }
+
+    .section-header { margin-bottom: 56px; }
+    .section-header .label { margin-bottom: 14px; }
+    .section-header h2 { margin-bottom: 16px; }
+    .section-header p { max-width: 640px; font-size: 1.06rem; color:#FFFFFF; }
+    .section-header.center { text-align: center; }
+    .section-header.center p { margin: 0 auto; }
+
+    /* ================================================================
+       HERO
+    ================================================================ */
+    #product-hero { position: relative; overflow: hidden; padding: 40px 0 80px; background: linear-gradient(170deg, #060F1E 0%, #0E284A 45%, #0D2044 100%); }
+    .hero-bg-mesh { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(0,200,212,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(0,200,212,0.035) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse 80% 70% at 65% 50%, black 20%, transparent 80%); }
+    .product-hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding-top: 20px; }
+    .product-hero-text .label { margin-bottom: 16px; }
+    .product-hero-text h1 { margin-bottom: 22px; }
+    .product-hero-text h1 span { color:#00EEFF; }
+    .product-hero-text .hero-desc { font-size: 1.12rem; color:#FFFFFF; line-height: 1.8; margin-bottom: 36px; max-width: 520px; }
+    .product-hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+    .spec-pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .spec-pill { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--border-aqua); border-radius: 100px; background: rgba(0,200,212,0.07); font-size: 0.82rem; font-weight: 700; color:#00EEFF; font-family: var(--font-display); letter-spacing: 0.06em; }
+
+    .product-hero-visual { display: flex; align-items: center; justify-content: center; }
+    .cyl-svg { width: 100%; max-width: 440px; filter: drop-shadow(0 0 44px rgba(0,200,212,0.28)); animation: cyl-glow 6s ease-in-out infinite; }
+    @keyframes cyl-glow { 0%,100%{filter:drop-shadow(0 0 44px rgba(0,200,212,0.24))} 50%{filter:drop-shadow(0 0 80px rgba(0,200,212,0.5))} }
+
+    /* ================================================================
+       BORE SIZE TABLE
+    ================================================================ */
+    .bore-table-wrap { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--border-force); }
+    .bore-table { width: 100%; border-collapse: collapse; }
+    .bore-table thead tr { background: var(--navy-light); }
+    .bore-table thead th { padding: 16px 22px; font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-align: left; color:#FFFFFF; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .bore-table thead th.hl { color:#00EEFF!important; }
+    .bore-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.2s; }
+    .bore-table tbody tr:last-child { border-bottom: none; }
+    .bore-table tbody tr:hover { background: rgba(0,200,212,0.03); }
+    .bore-table td { padding: 14px 22px; font-size: 0.92rem; color:#FFFFFF; white-space: nowrap; }
+    .bore-table td:first-child { font-family: var(--font-display); font-weight: 900; color:#00EEFF; font-size: 1.1rem; }
+    .bore-table td.force-val { color:#FFFFFF; font-weight: 700; }
+    .bore-table td.pressure-val { color:#00EEFF; font-weight: 600; }
+    .bore-bar-cell { min-width: 180px; }
+    .bore-bar-wrap { height: 10px; background: rgba(0,200,212,0.08); border-radius: 5px; overflow: hidden; }
+    .bore-bar { height: 100%; background: linear-gradient(90deg, var(--force), var(--aqua)); border-radius: 5px; transition: width 1.2s ease; }
+    .bore-note { margin-top: 16px; padding: 12px 18px; background: rgba(0,200,212,0.06); border: 1px solid var(--border-aqua); border-radius: var(--radius-sm); font-size: 0.86rem; color:#FFFFFF; }
+    .config-link { color:inherit; text-decoration: none; transition: color 0.2s; display: inline-block; }
+    .config-link:hover { color:#00EEFF; text-decoration: underline; }
+    
+    .pressure-data-links { margin-top: 32px; padding: 28px 32px; background: var(--navy-light); border: 1px solid var(--border-force); border-radius: var(--radius-lg); }
+    .pressure-data-links h3 { font-size: 1.1rem; margin-bottom: 20px; color:#00EEFF; font-family: var(--font-display); text-align: center; }
+    .pressure-links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .pressure-link { display: block; padding: 12px 20px; background: rgba(0,200,212,0.06); border: 1px solid var(--border-force); border-radius: var(--radius-md); text-align: center; font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; color:#00EEFF; text-decoration: none; transition: all 0.3s; }
+    .pressure-link:hover { background: var(--force); color:#FFFFFF; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,200,212,0.2); }
+
+    /* ================================================================
+       FORCE SPECIFICATION TABLE
+    ================================================================ */
+    .force-spec-table-wrap { border-radius: var(--radius-lg); border: 1px solid var(--border-force); }
+    .force-spec-table { width: 100%; border-collapse: collapse; }
+    .force-spec-table thead tr { background: var(--navy-light); }
+    .force-spec-table thead th { padding: 12px 14px; font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; text-align: left; color:#FFFFFF; border-bottom: 1px solid var(--border); }
+    .force-spec-table thead th.model-col { color:#00EEFF; }
+    .force-spec-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.2s; }
+    .force-spec-table tbody tr:last-child { border-bottom: none; }
+    .force-spec-table tbody tr:hover { background: rgba(0,200,212,0.03); }
+    .force-spec-table td { padding: 11px 14px; font-size: 0.86rem; color:#FFFFFF; }
+    .force-spec-table td:first-child { font-family: var(--font-display); font-weight: 900; color:#00EEFF; font-size: 0.95rem; }
+    .force-spec-table td.highlight { color:#FFFFFF; font-weight: 700; }
+    .force-spec-note { margin-top: 14px; padding: 12px 18px; background: rgba(0,200,212,0.06); border: 1px solid var(--border-force); border-radius: var(--radius-sm); font-size: 0.85rem; color:#FFFFFF; line-height: 1.6; }
+    
+    @media (max-width: 900px) {
+      .force-spec-table thead { display: none; }
+      .force-spec-table tr { display: block; margin-bottom: 16px; background: var(--navy-light); border-radius: var(--radius-md); overflow: hidden; }
+      .force-spec-table td { display: block; padding: 10px 16px; border: none; text-align: right; }
+      .force-spec-table td::before { content: attr(data-label); float: left; font-weight: 700; color:#FFFFFF; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+      .force-spec-table td:first-child { background: rgba(0,200,212,0.08); padding: 14px 16px; text-align: center; font-size: 1.2rem; }
+      .force-spec-table td:first-child::before { display: none; }
+    }
+
+    /* ================================================================
+       MATERIALS
+    ================================================================ */
+    .materials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .mat-card { background: var(--navy-light); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px 28px; transition: border-color 0.3s, box-shadow 0.3s; }
+    .mat-card:hover { border-color: var(--border-force); box-shadow: var(--shadow-glow); }
+    .mat-label { font-family: var(--font-display); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color:#00EEFF; margin-bottom: 10px; }
+    .mat-card h3 { font-size: 1.1rem; margin-bottom: 10px; }
+    .mat-card p { font-size: 0.92rem; color:#FFFFFF; line-height: 1.7; }
+
+    /* ================================================================
+       KEY FEATURES
+    ================================================================ */
+    .features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .feature-card { background: var(--navy-light); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 30px 26px; position: relative; overflow: hidden; transition: border-color 0.3s, transform 0.3s; }
+    .feature-card:hover { border-color: var(--border-force); transform: translateY(-4px); }
+    .fc-num { font-family: var(--font-display); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color:#00EEFF; opacity: 0.7; margin-bottom: 10px; }
+    .feature-card h3 { color:#00EEFF; font-size: 1.05rem; margin-bottom: 10px; }
+    .feature-card p { font-size: 0.9rem; color:#FFFFFF; line-height: 1.7; }
+
+    /* ================================================================
+       MAINTENANCE PLANNING
+    ================================================================ */
+    .maintenance-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .maint-card { background: var(--navy-light); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 36px 28px; text-align: center; transition: border-color 0.3s; position: relative; overflow: hidden; }
+    .maint-card:hover { border-color: var(--border-force); }
+    .maint-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--force),transparent); opacity:0; transition:opacity 0.3s; }
+    .maint-card:hover::before { opacity:1; }
+    .maint-big { font-family: var(--font-display); font-size: 2.8rem; color:#00EEFF; line-height: 1; margin-bottom: 6px; }
+    .maint-unit { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; color:#FFFFFF; margin-bottom: 16px; }
+    .maint-card h3 { font-size: 1.05rem; margin-bottom: 10px; }
+    .maint-card p { font-size: 0.9rem; color:#FFFFFF; line-height: 1.65; }
+
+    /* ================================================================
+       CONFIGURATIONS
+    ================================================================ */
+    .config-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .config-card { background: var(--navy-light); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; transition: border-color 0.3s; }
+    .config-card:hover { border-color: var(--border-force); }
+    .config-head { color:#FFFFFF; padding: 26px 30px; border-bottom: 1px solid var(--border); background: linear-gradient(135deg, rgba(0,200,212,0.07) 0%, transparent 100%); }
+    .config-type { font-family: var(--font-display); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color:#FFFFFF; margin-bottom: 8px; }
+    .config-head h3 { color:#00EEFF; font-size: 1.15rem; margin-bottom: 6px; }
+    .config-head p { font-size: 0.9rem; color:#FFFFFF; line-height: 1.6; }
+    .config-body { padding: 24px 30px; }
+    .config-body p { font-size: 0.9rem; color:#FFFFFF; line-height: 1.65; }
+
+    .mounting-strip { background: var(--navy-light); border: 1px solid var(--border-force); border-radius: var(--radius-lg); padding: 28px; scroll-margin-top: 160px; }
+    .mounting-strip h3 { font-size: 1.4rem; margin: 0 0 10px; }
+    .mount-intro { max-width: 85ch; margin: 0 0 14px; }
+    .mount-legend { display: flex; align-items: center; gap: 10px; color: #FFFFFF; font-size: 1rem; margin-bottom: 24px; }
+    .mount-legend > span { display: block; flex: 0 0 10px; height: 10px; border: 2px solid #00e5ef; background: #123f58; }
+    .mount-chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .mounting-strip .mount-chart { width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; margin: 0; }
+    .mount-chart caption { background: #091d36; color: #00e5ef; text-align: left; padding: 16px; font: 800 1.05rem/1.5 var(--font-display); border-bottom: 2px solid #00c8d4; }
+    .mounting-strip .mount-chart thead th { padding: 10px 12px; text-align: left; font: 700 0.9rem/1.5 var(--font-body); color: #FFFFFF; letter-spacing: 0; text-transform: none; background: #0d2341; }
+    .mount-chart thead th:first-child { width: 43%; }
+    .mounting-strip .mount-chart tbody tr { height: 196px; background: transparent; }
+    .mounting-strip .mount-chart tbody th, .mounting-strip .mount-chart tbody td { padding: 14px 12px; border-bottom: 1px solid #35516d; vertical-align: middle; text-align: left; white-space: normal; font: 400 1rem/1.5 var(--font-body); background: transparent; color: #fff; }
+    .mounting-strip .mount-chart .mount-image { padding: 10px 4px; background: #0b213b; }
+    .mount-drawing { display: block; width: 100%; height: auto; overflow: visible; }
+    .mount-chart strong { display: block; color: #fff; font-size: 1rem; line-height: 1.4; margin: 3px 0 7px; }
+    .mount-code { font-size: 0.85rem; color: #00e5ef; font-weight: 800; letter-spacing: 0.04em; }
+    .mount-description { display: block; color: #FFFFFF; font-size: 1rem; line-height: 1.5; }
+    .mount-custom { display: flex; align-items: center; gap: 24px; justify-content: space-between; margin-top: 24px; padding: 20px; border: 1px dashed #64839c; border-radius: 8px; }
+    .mount-custom strong { font-size: 1.05rem; }
+    .mount-custom p { margin: 6px 0 0; max-width: 64ch; font-size: 1rem; color: #FFFFFF; }
+    .mount-custom a { color: #00e5ef; font-weight: 800; flex-shrink: 0; }
+    .mounting-strip .mount-note { color: #FFFFFF; font-size: 1rem; margin: 20px 0 0; }
+    .mount-note a { text-decoration: underline; text-underline-offset: 3px; color: #00e5ef; }
+    .mounting-strip a:focus-visible { outline: 2px solid #00e5ef; outline-offset: 5px; }
+    @media (max-width: 1200px) { .mount-chart-grid { grid-template-columns: minmax(0, 1fr); } .mounting-strip .mount-chart tbody tr { height: auto; } .mount-drawing { max-width: 240px; margin: auto; } }
+    @media (max-width: 600px) { .mounting-strip { padding: 18px 12px; } .mount-chart caption { padding: 12px; } .mount-chart thead th:first-child { width: 40%; } .mounting-strip .mount-chart tbody th { padding: 14px 10px; } .mount-custom { flex-direction: column; align-items: flex-start; padding: 16px; } }
+    @media print { .mount-chart-grid { display: block; } .mounting-strip { background: white; color: black; padding: 0; border: 0; } .mount-chart { break-inside: avoid; margin-bottom: 20px !important; } .mounting-strip .mount-chart tbody tr { height: auto; } .mounting-strip .mount-chart th, .mounting-strip .mount-chart td, .mount-chart caption, .mount-chart strong, .mount-description, .mount-code, .mount-legend, .mount-custom p, .mounting-strip .mount-note { color: #111 !important; background: white !important; } .mount-drawing { print-color-adjust: exact; -webkit-print-color-adjust: exact; background: #0b213b; } }
+
+    /* ================================================================
+       OPERATIONAL VALUE
+    ================================================================ */
+    .value-list { display: flex; flex-direction: column; gap: 0; }
+    .value-row { display: grid; grid-template-columns: 44px 1fr; gap: 20px; padding: 26px 0; border-bottom: 1px solid var(--border); align-items: start; }
+    .value-row:last-child { border-bottom: none; }
+    .value-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--force-glow); border: 1.5px solid var(--border-force); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .value-row h3 { color:#00EEFF; font-size: 1.05rem; margin-bottom: 6px; }
+    .value-row p { font-size: 0.93rem; color:#FFFFFF; line-height: 1.72; margin: 0; }
+
+    /* ================================================================
+       WHY CHOOSE US
+    ================================================================ */
+    .why-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 22px; }
+    .why-card { background: var(--navy-light); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px 28px; transition: border-color 0.3s, box-shadow 0.3s; }
+    .why-card:hover { border-color: var(--border-force); box-shadow: 0 6px 28px rgba(0,200,212,0.1); }
+    .why-num { font-family: var(--font-display); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color:#00EEFF; opacity: 0.7; margin-bottom: 10px; }
+    .why-card h3 { color:#00EEFF; font-size: 1.1rem; margin-bottom: 10px; }
+    .why-card p { font-size: 0.92rem; color:#FFFFFF; line-height: 1.72; }
+
+    /* ================================================================
+       FAQ
+    ================================================================ */
+    .faq-list { display: flex; flex-direction: column; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q { width:100%; background:none; border:none; cursor:pointer; padding:22px 0; display:flex; align-items:center; justify-content:space-between; text-align:left; gap:16px; }
+    .faq-q h3 { font-size: 1.02rem; color:#FFFFFF; font-family: var(--font-display); font-weight: 700; }
+    .faq-q[aria-expanded="true"] h3 { color:#00EEFF; }
+    .faq-arrow { width:24px; height:24px; border-radius:50%; border:1px solid var(--border-aqua); display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:transform 0.3s, background 0.3s; }
+    .faq-arrow svg { stroke: var(--aqua); }
+    .faq-item.open .faq-arrow { background: var(--aqua-glow); transform: rotate(180deg); }
+    .faq-a { max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+    .faq-item.open .faq-a { max-height:280px; }
+    .faq-a p { padding:0 0 22px; font-size:0.95rem; color:#FFFFFF; line-height:1.75; }
+
+    /* CTA */
+    #product-cta { position:relative; overflow:hidden; background:linear-gradient(170deg,#060F1E 0%,#0E284A 50%,#060C18 100%); padding:96px 0; }
+    #product-cta::before { content:''; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:700px; height:380px; border-radius:50%; background:radial-gradient(ellipse,rgba(0,200,212,0.1) 0%,transparent 65%); pointer-events:none; }
+    .cta-inner { position:relative; z-index:2; max-width:680px; margin:0 auto; padding:0 32px; text-align:center; }
+    .cta-inner .label { margin-bottom:20px; }
+    .cta-inner h2 { margin-bottom:20px; }
+    .cta-inner p { font-size:1.04rem; color:#FFFFFF; margin-bottom:36px; max-width:540px; margin-left:auto; margin-right:auto; }
+    .cta-btns { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-bottom:40px; }
+    .cta-cert-row { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; }
+    .cta-cert { padding:6px 14px; border:1px solid var(--border); border-radius:100px; font-size:0.72rem; color:#FFFFFF; font-weight:600; letter-spacing:0.06em; }
+
+    footer { background:#06101E; border-top:1px solid var(--border); padding:64px 0 32px; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; margin-bottom:48px; }
+    .footer-brand .logo-main { font-family:var(--font-display); font-weight:900; font-size:1.2rem; color:#FFFFFF; margin-bottom:6px; }
+    .footer-brand .logo-sub { font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:#00EEFF; margin-bottom:18px; display:block; }
+    .footer-brand p { font-size:0.9rem; color:#FFFFFF; line-height:1.7; margin-bottom:14px; }
+    .footer-slogan { font-style:italic; color:#FFFFFF!important; font-size:0.88rem !important; }
+    .footer-col h5 { font-family:var(--font-display); font-size:0.75rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#FFFFFF; margin-bottom:16px; }
+    .footer-col ul { display:flex; flex-direction:column; gap:10px; }
+    .footer-col ul a { font-size:0.88rem; color:#FFFFFF; transition:color 0.2s; }
+    .footer-col ul a:hover { color:#00EEFF; }
+    .footer-bottom { border-top:1px solid var(--border); padding-top:24px; display:flex; justify-content:space-between; align-items:center; }
+    .footer-bottom p { font-size:0.82rem; color:#FFFFFF; }
+    .footer-cert { display:flex; gap:10px; flex-wrap:wrap; }
+    .cert-badge { padding:4px 12px; border:1px solid var(--border); border-radius:100px; font-size:0.72rem; color:#FFFFFF; font-weight:600; letter-spacing:0.06em; }
+
+    @media (max-width:960px) {
+      :root { --section-pad:72px; }
+      .product-hero-grid { grid-template-columns:1fr; gap:40px; }
+      .product-hero-visual { display:none; }
+      .materials-grid { grid-template-columns:1fr; }
+      .features-grid { grid-template-columns:repeat(2,1fr); }
+      .maintenance-grid { grid-template-columns:1fr; }
+      .config-grid { grid-template-columns:1fr; }
+      .value-list + * { }
+      .why-grid { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+      .nav-links { display:none; }
+    }
+    @media (max-width:600px) {
+      :root { --section-pad:56px; }
+      .container { padding:0 20px; }
+      .features-grid { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr; }
+      .footer-bottom { flex-direction:column; gap:14px; text-align:center; }
+    }
+  
+
+    /* WQS SITE-WIDE NO GREY TEXT RULE */
+    :root {
+      --body-text: #FFFFFF !important;
+      --muted: #ffffff !important;
+      --silver: #FFFFFF !important;
+      --silver-light: #FFFFFF !important;
+      --text-muted: #ffffff !important;
+      --light-text: #FFFFFF !important;
+      --secondary-text: #ffffff !important;
+      --copy: #FFFFFF !important;
+      --soft: #FFFFFF !important;
+      --subtle: #FFFFFF !important;
+      --wheat: #FFFFFF !important;
+      --gray: #ffffff !important;
+      --grey: #ffffff !important;
+    }
+
+</style>
+<link href="/assets/wqs-product-template.css?v=20261011-white-aqua" rel="stylesheet">
+<link href="/assets/wq-component-standards.css?v=20261011-white-aqua" rel="stylesheet"><link href="/assets/wq-audit-repairs.css?v=20261011-white-aqua" rel="stylesheet"><link href="/assets/wq-site-corrections.css?v=20261011-white-aqua" rel="stylesheet"><link href="/assets/wq-product-model-nav.css?v=20261011-buttons-00c2d7" rel="stylesheet"><link href="/assets/editorial/editorial-review.css?v=20261011-white-aqua" rel="stylesheet"><link href="/assets/editorial/mobile-polish.css?v=20261011-white-aqua" rel="stylesheet"><link href="/assets/wq-brand-standards.css?v=20261106-aqua-links" rel="stylesheet"><script id="wq-speed-insights" src="/assets/wq-speed-insights.js" type="module"></script>
+<style id="wq-guide-connections-style">
+@layer wqs-experience{#guide-application summary,#selection-guides summary{color:#00c8d4!important}}
+.wq-guide-application,.wq-product-guides{color:#fff;line-height:1.7;overflow-wrap:anywhere}
+.wq-guide-application{margin:2.5rem 0;padding:clamp(18px,3vw,32px);border:1px solid rgba(0,200,212,.36);border-left:4px solid #00c8d4;border-radius:8px;background:#0c1f3d}
+.wq-guide-application h2,.wq-product-guides h2{color:#00c8d4;margin-top:0}.wq-guide-application h3{color:#fff;font-size:1.05rem;margin:1.5rem 0 .6rem}
+.wq-guide-application a,.wq-product-guides a{color:#00c8d4;text-decoration:underline;text-underline-offset:3px}.wq-guide-application a:focus-visible,.wq-product-guides a:focus-visible{outline:2px solid #00c8d4;outline-offset:4px}
+.wq-guide-application .wq-guide-kicker,.wq-product-guides .wq-guide-kicker{color:#00c8d4;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .8rem}
+.wq-guide-application p{margin:.8rem 0}.wq-guide-boundary{font-size:.95rem;border-top:1px solid rgba(255,255,255,.16);padding-top:1rem}
+.wq-guide-application details,.wq-product-guides details{margin:1.3rem 0;border-top:1px solid rgba(255,255,255,.16);padding-top:1rem}
+.wq-guide-application summary,.wq-product-guides summary{cursor:pointer;font-weight:800;color:#00c8d4!important;padding:.4rem 0}
+.wq-guide-application summary:hover,.wq-guide-application summary:active,.wq-guide-application summary:focus-visible,.wq-guide-application details[open]>summary,.wq-product-guides summary:hover,.wq-product-guides summary:active,.wq-product-guides summary:focus-visible,.wq-product-guides details[open]>summary{color:#00c8d4!important}
+.wq-product-guides{max-width:1180px;margin:3rem auto;padding:clamp(20px,4vw,42px);background:#0c1f3d;border:1px solid rgba(0,200,212,.36);border-radius:8px;font-family:inherit}
+.wq-product-guides ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem 1.8rem;list-style:none;padding:0;margin:1.3rem 0}.wq-product-guides li{padding:0;margin:0;min-width:0}.wq-product-guides a{display:inline-block}.wq-product-guides h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2}
+@media(max-width:640px){.wq-product-guides{margin:2rem 16px}.wq-product-guides ul{grid-template-columns:1fr}.wq-guide-application{padding:18px}}
+</style><link href="/assets/wq-hero-cta.css?v=20261021" rel="stylesheet"><link href="/assets/wqx-site.css?v=20261027-review2" rel="stylesheet"><link href="/assets/wq-product-photos.css" rel="stylesheet">
+<link href="/assets/critique-refinements.css?v=20261027-preview3" rel="stylesheet"><link rel="stylesheet" href="/assets/launch-readability.css"><link rel="stylesheet" href="/assets/site-diagrams.css?v=20261106"><link rel="stylesheet" href="/assets/family-literature/family-literature.css"/>
+<link rel="stylesheet" href="/assets/site-navigation-cleanup.css?v=20261108"><link rel="stylesheet" href="/assets/engineering-quality/quality.css?v=20261123"><title>WQS-EH-ACT-1500 Electric Hydraulic Actuators | WaterQuest</title><meta name="description" content="Compact 24 V DC water hydraulic actuator cylinders with monitoring and position-sensing options. Explore WQS-EH-ACT-1500 specifications and discuss your application."><link rel="canonical" href="https://waterquest-palette-20261016.vercel.app/products/electric-hydraulic-actuators/"><meta property="og:title" content="WQS-EH-ACT-1500 Electric Hydraulic Actuators | WaterQuest"><meta property="og:description" content="Compact 24 V DC water hydraulic actuator cylinders with monitoring and position-sensing options. Explore WQS-EH-ACT-1500 specifications and discuss your application."><meta property="og:type" content="website"><meta property="og:url" content="https://waterquest-palette-20261016.vercel.app/products/electric-hydraulic-actuators/"><link rel="stylesheet" href="/assets/eh-act-1500/eh-act-1500.css?v=20261130"></head><body class="wq-consistent eha-page"><nav aria-label="Main navigation" class="wq-site-header" id="nav"><div class="wq-header-inner"><a class="wq-brand" href="/"><img alt="" class="wq-brand-mark" height="54" src="/assets/waterquest-logo-square.png" width="54"><span class="wq-brand-nameplate"><span class="wq-brand-name">WaterQuest Solutions</span><span class="wq-brand-line">Stop Leaking Oil Into the Future.</span></span></a><button aria-expanded="false" aria-label="Toggle navigation" class="wq-nav-toggle" type="button"><span></span><span></span><span></span></button><ul class="nav-links wq-nav-links"><li><a href="/start-here/">New to water hydraulics?</a></li><li><a href="/products/">Products</a></li><li><a href="/industries/">Industries</a></li><li><a href="/knowledge-hub/">Knowledge Hub</a></li><li><a href="/about/">About</a></li><li><a href="/pilot/">Pilot</a></li><li><a href="/contact/">Engineering Review</a></li></ul></div></nav><main id="engineering-main" tabindex="-1">
+ <section class="eha-hero"><div class="eha-wrap"><nav class="eha-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/products/">Products</a><span>/</span><span aria-current="page">Electric hydraulic actuators</span></nav><div class="eha-grid"><div><p class="eha-kicker">New product line · WQS-EH-ACT-1500 Series</p><h1>Electric drive.<br/><span>Water hydraulic force.</span></h1><p>A compact actuator arrangement that brings an electric hydraulic power unit together with a WQS-DEL-AL cylinder. Use potable water as the working medium and define the movement, monitoring and control your mechanism needs.</p><div class="eha-tags"><span>24 V DC</span><span>1,500 psi / 103 bar package</span><span>Custom stroke &amp; mounting</span></div><div class="eha-actions"><a class="eha-button" href="/contact/?interest=WQS-EH-ACT-1500%20actuator&amp;from=%2Fproducts%2Felectric-hydraulic-actuators%2F#engineering-review">Discuss an actuator</a><a class="eha-button secondary" href="/assets/eh-act-1500/WaterQuest-EH-ACT-1500-Product-Guide.pdf">Download the product guide</a></div></div><figure class="eha-drawing"><img src="/assets/eh-act-1500/actuator-assembly.png" alt="Electric hydraulic actuator assembly with tie-rod cylinder and compact local power unit" width="260" height="552" fetchpriority="high"><figcaption>Series arrangement from the product drawings. Final size, stroke and interfaces are configuration-specific.</figcaption></figure></div><nav class="eha-jumps" aria-label="Actuator information"><a href="#benefits">Why consider it</a><a href="#specifications">Specifications</a><a href="#cylinder">Cylinder &amp; sensing</a><a href="#drawings">Drawings &amp; downloads</a><a href="#enquiry">Prepare an enquiry</a></nav></div></section>
+ <section class="eha-section eha-light" id="benefits"><div class="eha-wrap"><p class="eha-kicker">A practical equipment decision</p><h2>Put the power package<br/>closer to the movement.</h2><div class="eha-cards"><article class="eha-card"><h3>Compact hydraulic arrangement</h3><p>Evaluate a local electric hydraulic package where a remote power unit and its pipework complicate the equipment layout. Confirm the actual mounting and service envelope.</p></article><article class="eha-card"><h3>Water as the working medium</h3><p>Remove hydraulic oil from the selected working circuit. Specify the water chemistry, filtration, materials and temperature conditions needed for reliable operation.</p></article><article class="eha-card"><h3>Monitoring and feedback</h3><p>Review temperature, pressure, load-force and travel display functions, together with position sensing and the control interfaces required by your machine.</p></article></div></div></section>
+ <section class="eha-section" id="specifications"><div class="eha-wrap"><p class="eha-kicker">WQS-EH-ACT-1500</p><h2>The actuator package</h2><p>Published series figures help define the enquiry. Select the complete load, speed and duty combination with WaterQuest.</p><div class="eha-table-wrap"><table class="eha-table"><caption>Electric hydraulic actuator · series reference</caption><tbody><tr><th scope="row">Electrical supply</th><td>24 V DC</td></tr><tr><th scope="row">Motor power and speed</th><td>2.5 hp (1.86 kW); 1,500 rpm</td></tr><tr><th scope="row">Working pressure</th><td>1,500 psi (103 bar)</td></tr><tr><th scope="row">Listed flow range</th><td>10-20 L/min (2.64-5.28 US gpm)</td></tr><tr><th scope="row">Reservoir capacity</th><td>0.5-3.6 L (0.13-0.95 US gal)</td></tr><tr><th scope="row">Listed maximum load</th><td>Up to 70,000 lbf (311 kN), depending on the selected configuration. Confirm rated force in both directions.</td></tr><tr><th scope="row">Working medium</th><td>Potable water. Confirm actual water quality, conditioning and all wetted components.</td></tr><tr><th scope="row">Material listing</th><td>316 stainless steel listed for the actuator. Cylinder construction uses several materials; confirm the complete assembly.</td></tr><tr><th scope="row">Monitoring</th><td>Digital display of temperature, pressure, load force and travel. Confirm included sensors, calibration and outputs.</td></tr><tr><th scope="row">Connectivity</th><td>Bluetooth-compatible connection listed. Confirm hardware, interface and control functions for the quoted configuration.</td></tr></tbody></table></div><aside class="eha-note"><h3>Choose a complete operating point</h3><p>The listed maxima are separate figures. They do not establish simultaneous maximum pressure, flow and load. Available flow at pressure, movement speed, duty cycle and motor current must be confirmed for the selected package.</p><details class="eha-details"><summary>How pressure and flow relate to the drive power</summary><p>At 1,500 psi (103 bar) and 10 L/min (2.64 US gpm), ideal hydraulic power is approximately 1.72 kW (2.30 hp), before losses. At 20 L/min (5.28 US gpm), it is approximately 3.45 kW (4.62 hp). The listed 2.5 hp drive therefore needs a confirmed pressure-flow operating envelope; do not assume the upper figures occur together.</p></details></aside></div></section>
+ <section class="eha-section eha-light" id="cylinder"><div class="eha-wrap"><p class="eha-kicker">WQS-DEL-AL cylinder series</p><h2>Define the cylinder.<br/>Connect the position feedback.</h2><div class="eha-split"><div><h3>Cylinder options</h3><ul><li>Custom stroke lengths and mounting plates.</li><li>Nominal bore range: 4-14 in (100-350 mm).</li><li>Square or cylindrical heads with tie-rod construction.</li><li>Delrin, polyurethane, aluminium and stainless steel construction, selected for the actual service.</li></ul><p>The cylinder reference lists up to 2,200 psi (approximately 150 bar) for hydraulic applications and up to 80 psi (5.5 bar) for pneumatic applications. These are cylinder figures; the complete EH-ACT-1500 actuator package is listed at 1,500 psi (103 bar).</p><p>Water, hydraulic-oil and air versions require medium-specific material and seal selection. Confirm compatibility before changing the working fluid.</p></div><div><h3>AXON-M smart position sensor</h3><p>Magnetic piston-position sensing for data logging, pre-programming and PLC integration.</p><ul><li>12-24 V DC sensor supply.</li><li>RS485 serial communication.</li><li>Wi-Fi available as a custom option.</li><li>Magnet-to-sensor distance up to 30 mm (1.18 in).</li></ul><p>Confirm sensor inclusion, environmental rating, signal handling and the final control architecture. Wireless connectivity is an interface option, not a defined machine-safety function.</p></div></div><details class="eha-details"><summary>Temperature, freezing and installation requirements</summary><p>The cylinder reference quotes a general temperature range of -23 to 74 °C (-10 to 165 °F), depending on application. That is not a confirmed potable-water operating range. Define fluid temperature, freezing exposure, filtration, corrosion compatibility, load guidance, holding, pressure protection and the required response to loss of power or communication.</p></details></div></section>
+ <section class="eha-section" id="drawings"><div class="eha-wrap"><p class="eha-kicker">Technical reference</p><h2>Review the arrangement.<br/>Then confirm the interfaces.</h2><div class="eha-split"><figure class="eha-drawing"><img src="/assets/eh-act-1500/power-unit.png" alt="Compact hydraulic unit with gauges and electrical interface" loading="lazy" width="193" height="347"><figcaption>Compact unit arrangement. Request the selected configuration's general arrangement and electrical details.</figcaption></figure><figure class="eha-drawing"><img src="/assets/eh-act-1500/hydraulic-schematic.png" alt="Reference actuator hydraulic schematic showing cylinder, motor-driven pump and valve functions" loading="lazy" width="208" height="158"><figcaption>Reference schematic. Final control, load-holding and pressure-protection arrangements depend on the duty.</figcaption></figure></div><div class="eha-actions"><a class="eha-button" href="/assets/eh-act-1500/WaterQuest-EH-ACT-1500-Product-Guide.pdf">Download the WaterQuest product guide</a><a class="eha-button secondary" href="/contact/?interest=WQS-EH-ACT-1500%20actuator&amp;from=%2Fproducts%2Felectric-hydraulic-actuators%2F#engineering-review">Request configuration drawings</a></div></div></section>
+ <section class="eha-section eha-light" id="enquiry"><div class="eha-wrap"><div class="eha-contact"><p class="eha-kicker">Application review</p><h2>What needs to move?</h2><p>Send extension and retraction loads, stroke, movement times, cycle frequency, mounting details, available 24 V supply, working-water conditions and the required control sequence. Include the normal and interruption states, installation envelope and project schedule.</p><p>WaterQuest will review the actuator configuration, operating point, interfaces and documentation required for a quotation.</p><div class="eha-actions"><a class="eha-button" href="/contact/?interest=WQS-EH-ACT-1500%20actuator&amp;from=%2Fproducts%2Felectric-hydraulic-actuators%2F#engineering-review">Start an actuator enquiry</a><a class="eha-button secondary" href="tel:+16049001902">Call (604) 900-1902</a></div><p style="margin-top:22px"><a href="mailto:bruce@waterquestsolutions.com">bruce@waterquestsolutions.com</a></p></div></div></section></main><footer class="wq-site-footer" role="contentinfo"><div class="wq-footer-inner"><div class="wq-footer-grid"><div class="wq-footer-brand"><strong>WaterQuest Solutions</strong><span>Clean Hydraulics for Sustainable Industry</span><p>Water hydraulic components and systems for municipal, industrial and marine applications. From your first question to a defined equipment enquiry, WaterQuest provides Canadian support to help match the fluid, components and controls to the work.</p></div><div><h2>Products</h2><ul><li><a href="/products/">All Products</a></li><li><a href="/products/axial-piston-pumps/">Axial Piston Pumps</a></li><li><a href="/products/duplex-seawater-pumps/">Duplex Seawater Pumps</a></li><li><a href="/products/water-hydraulics-hpu/">Hydraulic Power Units</a></li><li><a href="/products/water-hydraulic-motors/">Motors</a></li><li><a href="/products/water-hydraulic-cylinders/">Cylinders</a></li><li><a href="/products/water-hydraulic-valves/">Valves</a></li></ul></div><div><h2>Industries</h2><ul><li><a href="/industries/">All Industries</a></li><li><a href="/industries/water-hydraulics-for-municipal-infrastructure/">Municipal Infrastructure</a></li><li><a href="/industries/water-hydraulics-for-marine-and-coastal-applications/">Marine and Coastal</a></li><li><a href="/industries/water-hydraulics-for-fire-suppression-systems/">Fire Suppression</a></li><li><a href="/industries/water-hydraulics-for-desalination-and-reverse-osmosis-systems/">Desalination</a></li></ul></div><div><h2>Company</h2><div class="wq-footer-groups"><details><summary>About WaterQuest</summary><ul><li><a href="/about/">About</a></li><li><a href="/case-studies/">Case studies</a></li></ul></details><details><summary>Knowledge &amp; resources</summary><ul><li><a href="/knowledge-hub/">Knowledge Hub</a></li><li><a href="/start-here/">Start here</a></li><li><a href="/project-tools/">Project brief builder</a></li><li><a href="/funding/">Funding routes</a></li></ul></details><details><summary>Projects &amp; equipment</summary><ul><li><a href="/pilot/">Pilot</a></li><li><a href="/contact/">Engineering Review</a></li><li><a href="/products/#connection-hardware">Connection hardware</a></li><li><a href="/site-index/">Search the site</a></li></ul></details><details><summary>Supply &amp; support</summary><ul><li><a href="/support-and-supply/">Support and supply</a></li><li><a href="/policies/warranty/">Warranty</a></li><li><a href="/policies/service-and-maintenance/">Service and maintenance</a></li><li><a href="/policies/spare-parts-and-support/">Spare parts and support</a></li></ul></details><details><summary>Contact &amp; policies</summary><ul><li><a href="tel:+16049001902">Contact Bruce · (604) 900-1902</a></li><li><a href="mailto:bruce@waterquestsolutions.com">bruce@waterquestsolutions.com</a></li><li><a href="/privacy/">Privacy notice</a></li><li><a href="/terms/">Terms and calculation basis</a></li><li><a href="/policies/project-references/">Project references and confidentiality</a></li></ul></details></div></div></div><div class="wq-footer-bottom"><p>© 2026 WaterQuest Solutions. Vancouver, British Columbia, Canada.</p><p>Water hydraulics · Canadian support</p></div></div></footer><script defer src="/assets/wq-nav-dropdowns.js?v=20261108-no-capability"></script><script defer src="/assets/wq-product-model-nav.js?v=20261011-white-aqua"></script><script defer src="/assets/editorial/mobile-polish.js?v=20261011-white-aqua"></script><script defer src="/assets/wq-enquiry-context.js?v=20261021"></script><script defer src="/assets/wqx-site.js?v=20261027-review2"></script><script defer src="/assets/launch-readability.js"></script><script defer src="/assets/site-navigation-cleanup.js?v=20261108"></script><script defer src="/assets/engineering-quality/quality.js?v=20261123"></script><script>window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}</script><script id="zsiqscript" src="https://salesiq.zohopublic.com/widget?wc=siq9426f675e698dc79d0fe4c2ecca071e3668f732067735a92f72e9aed6636787e" defer></script></body>
+</html>
