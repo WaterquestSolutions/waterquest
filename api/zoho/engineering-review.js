@@ -13,10 +13,10 @@ export function makeHandler({fetcher=fetch,env=process.env,verifyBot}={}){return
  if(req.method!=='POST')return reply(res,405,{ok:false,error:'method_not_allowed'});
  if(req.headers.origin&&!origins.has(req.headers.origin)&&!(env.VERCEL_URL&&req.headers.origin==='https://'+env.VERCEL_URL))return reply(res,403,{ok:false,error:'origin_not_allowed'});
  if(!(req.headers['content-type']||'').toLowerCase().startsWith('application/json'))return reply(res,415,{ok:false,error:'json_required'});
+ if(!await allowHumanSubmission(req,res,{env,verifyBot}))return;
  let payload;try{payload=await read(req);}catch(e){return reply(res,e.message==='too_large'?413:400,{ok:false,error:'invalid_submission'});}
  if(payload?.source!=='engineering-review'||typeof payload.reference!=='string'||!/^WQ-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(payload.reference||''))return reply(res,400,{ok:false,error:'invalid_submission'});
  const {fields,errors}=validateReview(payload.fields);if(Object.keys(errors).length)return reply(res,400,{ok:false,error:'invalid_submission',fields:errors});
- if(!await allowHumanSubmission(req,res,{env,verifyBot}))return;
  const {reference}=payload;
  if(!env.ZOHO_CLIENT_ID||!env.ZOHO_CLIENT_SECRET||!env.ZOHO_REFRESH_TOKEN)return reply(res,503,{ok:false,error:'service_not_configured',reference});
  const expected=mapReview(fields,reference);

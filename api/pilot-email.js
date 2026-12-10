@@ -57,10 +57,10 @@ export function createPilotHandler({env=process.env, fetchImpl=globalThis.fetch,
     if (!req.headers.origin || !origins.has(req.headers.origin)) return reply(res,403,{ok:false,error:'origin_not_allowed'});
     if (!(req.headers['content-type'] || '').toLowerCase().startsWith('application/json')) return reply(res,415,{ok:false,error:'json_required'});
     if (Number(req.headers['content-length']) > 24000) return reply(res,413,{ok:false,error:'too_large'});
+    if (!await allowHumanSubmission(req,res,{env,verifyBot})) return;
     let submission;
     try { submission = preparePilot(await readPayload(req)); }
     catch(error) { return reply(res,error.message==='too_large'?413:400,{ok:false,error:'invalid_submission'}); }
-    if (!await allowHumanSubmission(req,res,{env,verifyBot})) return;
     // Only an explicitly configured sending identity is used. No CRM response is treated as email delivery.
     if (!env.RESEND_API_KEY || !env.PILOT_EMAIL_FROM || /[\r\n]/.test(env.PILOT_EMAIL_FROM)) return reply(res,503,{ok:false,error:'service_not_configured'});
     try {

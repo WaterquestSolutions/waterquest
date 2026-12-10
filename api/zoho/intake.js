@@ -75,6 +75,7 @@ export function makeIntakeHandler({env=process.env,fetcher=fetch,verifyBot}={}) 
   const origin = req.headers.origin;
   if (origin && !origins.has(origin) && !(env.VERCEL_URL && origin === 'https://' + env.VERCEL_URL)) return reply(res, 403, { ok: false, error: 'origin_not_allowed' });
   if (!(req.headers['content-type'] || '').toLowerCase().startsWith('application/json')) return reply(res, 415, { ok: false, error: 'json_required' });
+  if (!await allowHumanSubmission(req,res,{env,verifyBot})) return;
   let submission;
   try {
     const payload = await readPayload(req);
@@ -82,7 +83,6 @@ export function makeIntakeHandler({env=process.env,fetcher=fetch,verifyBot}={}) 
     submission = prepareSubmission(payload);
   }
   catch (error) { return reply(res, error.message === 'too_large' ? 413 : 400, { ok: false, error: 'invalid_submission' }); }
-  if (!await allowHumanSubmission(req,res,{env,verifyBot})) return;
   try {
     const response = await fetcher('https://crm.zoho.com/crm/WebToLeadForm', {
       method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(15000),
