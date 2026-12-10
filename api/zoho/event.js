@@ -1,6 +1,7 @@
+import {allowHumanSubmission} from '../../lib/botid-guard.js';
 import { handleOptions, readBody, sendFlowWebhook, sendJson } from './_shared.js';
 
-export function makeEventHandler({ env = process.env, send = sendFlowWebhook } = {}) {
+export function makeEventHandler({ env = process.env, send = sendFlowWebhook, verifyBot } = {}) {
   return async function handler(req, res) {
     if (handleOptions(req, res)) return;
     if (req.method !== 'POST') {
@@ -11,6 +12,7 @@ export function makeEventHandler({ env = process.env, send = sendFlowWebhook } =
       sendJson(res, 503, { ok: false, error: 'service_not_configured' });
       return;
     }
+    if (!await allowHumanSubmission(req,res,{env,verifyBot})) return;
     const payload = await readBody(req);
     try {
       const flowResult = await send(env.ZOHO_FLOW_EVENT_WEBHOOK_URL, {

@@ -62,7 +62,4 @@ html#waterquest-site body #product-main .pcw-page h1{font-size:clamp(38px,4vw,54
 html#waterquest-site body #product-main .pcw-page .pcw-lead{font-size:21px!important;line-height:1.55!important}
 @media(max-width:760px){html#waterquest-site body #product-main .breadcrumb-inner{width:calc(100% - 40px)}html#waterquest-site body #product-main .pcw-page h1{font-size:38px!important}html#waterquest-site body #product-main .pcw-page .pcw-lead{font-size:19px!important}}
 #product-main .pcw-cover{width:100%}
-@layer wq-responsive-priority {
- html#waterquest-site body #product-main .pcw-page h1{font-size:clamp(38px,4vw,54px)!important;line-height:1.12!important;max-width:none!important;margin-bottom:22px!important}
- @media(max-width:760px){html#waterquest-site body #product-main .pcw-page h1{font-size:38px!important}}
-}
+/* Typography is owned by /assets/site-typography.css. */

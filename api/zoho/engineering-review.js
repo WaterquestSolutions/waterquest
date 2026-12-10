@@ -1,3 +1,4 @@
+import {allowHumanSubmission} from '../../lib/botid-guard.js';
 import {industries,fieldDefinitions,validateReview} from '../../public/assets/engineering-review/schema.js';
 const origins=new Set(['https://temporary-turbo-nickel-8xnl9g7.vercel.app','https://waterquest-palette-20261016.vercel.app','https://waterquestsolutions.com','https://www.waterquestsolutions.com']);
 export const config={maxDuration:30};
@@ -8,13 +9,14 @@ export function mapReview(fields,reference){
 export function matchesSaved(record,expected){return Object.entries(expected).every(([key,value])=>key==='Owner'?record?.Owner?.id===value.id:typeof value==='boolean'?record?.[key]===value:String(record?.[key]??'').replaceAll('\r\n','\n')===value);}
 function reply(res,status,body){res.statusCode=status;res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','no-store');res.end(JSON.stringify(body));}
 async function read(req){if(req.body&&typeof req.body==='object'&&!Buffer.isBuffer(req.body)){if(Buffer.byteLength(JSON.stringify(req.body))>32000)throw Error('too_large');return req.body;}let raw=typeof req.body==='string'?req.body:Buffer.isBuffer(req.body)?req.body.toString():'';if(!raw)for await(const chunk of req){raw+=chunk.toString();if(Buffer.byteLength(raw)>32000)throw Error('too_large');}if(Buffer.byteLength(raw)>32000)throw Error('too_large');return JSON.parse(raw);}
-export function makeHandler({fetcher=fetch,env=process.env}={}){return async function handler(req,res){
+export function makeHandler({fetcher=fetch,env=process.env,verifyBot}={}){return async function handler(req,res){
  if(req.method!=='POST')return reply(res,405,{ok:false,error:'method_not_allowed'});
- if(req.headers.origin&&!origins.has(req.headers.origin))return reply(res,403,{ok:false,error:'origin_not_allowed'});
+ if(req.headers.origin&&!origins.has(req.headers.origin)&&!(env.VERCEL_URL&&req.headers.origin==='https://'+env.VERCEL_URL))return reply(res,403,{ok:false,error:'origin_not_allowed'});
  if(!(req.headers['content-type']||'').toLowerCase().startsWith('application/json'))return reply(res,415,{ok:false,error:'json_required'});
  let payload;try{payload=await read(req);}catch(e){return reply(res,e.message==='too_large'?413:400,{ok:false,error:'invalid_submission'});}
  if(payload?.source!=='engineering-review'||typeof payload.reference!=='string'||!/^WQ-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(payload.reference||''))return reply(res,400,{ok:false,error:'invalid_submission'});
  const {fields,errors}=validateReview(payload.fields);if(Object.keys(errors).length)return reply(res,400,{ok:false,error:'invalid_submission',fields:errors});
+ if(!await allowHumanSubmission(req,res,{env,verifyBot}))return;
  const {reference}=payload;
  if(!env.ZOHO_CLIENT_ID||!env.ZOHO_CLIENT_SECRET||!env.ZOHO_REFRESH_TOKEN)return reply(res,503,{ok:false,error:'service_not_configured',reference});
  const expected=mapReview(fields,reference);

@@ -29,6 +29,8 @@
     return status;
   }
   async function postLead(source, fields) {
+    if (!window.WQBotIdReady) throw new Error("verification_unavailable");
+    await window.WQBotIdReady;
     var response = await fetch('/api/zoho/intake', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ source: source, fields: fields, page: pageContext() }),
@@ -92,7 +94,8 @@
     lead: postLead,
     event: function (name, detail) {
       if (!config.eventTrackingEnabled) return Promise.resolve({ enabled: false });
-      return fetch('/api/zoho/event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event: name, detail: detail, page: pageContext() }) });
+      if (!window.WQBotIdReady) return Promise.reject(new Error('verification_unavailable'));
+      return window.WQBotIdReady.then(function () { return fetch('/api/zoho/event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event: name, detail: detail, page: pageContext() }) }); });
     },
   };
 })();

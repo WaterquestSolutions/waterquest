@@ -1,3 +1,4 @@
+import {allowHumanSubmission} from '../lib/botid-guard.js';
 import { createHash } from 'node:crypto';
 
 export const config = { maxDuration: 30 };
@@ -48,7 +49,7 @@ async function readPayload(req) {
   if (Buffer.byteLength(raw) > limit) throw new Error('too_large');
   return JSON.parse(raw);
 }
-export function createPilotHandler({env=process.env, fetchImpl=globalThis.fetch}={}) {
+export function createPilotHandler({env=process.env, fetchImpl=globalThis.fetch, verifyBot}={}) {
   return async function handler(req,res) {
     if (req.method !== 'POST') {res.setHeader('Allow','POST');return reply(res,405,{ok:false,error:'method_not_allowed'});}
     const origins = new Set(['https://temporary-turbo-nickel-8xnl9g7.vercel.app','https://waterquest-palette-20261016.vercel.app','https://waterquestsolutions.com','https://www.waterquestsolutions.com']);
@@ -59,6 +60,7 @@ export function createPilotHandler({env=process.env, fetchImpl=globalThis.fetch}
     let submission;
     try { submission = preparePilot(await readPayload(req)); }
     catch(error) { return reply(res,error.message==='too_large'?413:400,{ok:false,error:'invalid_submission'}); }
+    if (!await allowHumanSubmission(req,res,{env,verifyBot})) return;
     // Only an explicitly configured sending identity is used. No CRM response is treated as email delivery.
     if (!env.RESEND_API_KEY || !env.PILOT_EMAIL_FROM || /[\r\n]/.test(env.PILOT_EMAIL_FROM)) return reply(res,503,{ok:false,error:'service_not_configured'});
     try {

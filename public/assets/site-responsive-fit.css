@@ -1,3 +1,4 @@
+@import url("/assets/site-typography.css?v=20261210");
 /* Shared no-sideways-scroll layouts. Content is reflowed, never clipped to hide overflow. */
 @layer wq-responsive-priority {
 html body table{min-width:0!important;max-width:100%!important;width:100%!important;table-layout:fixed!important}
@@ -67,11 +68,6 @@ html body :is(.wq-diagram-pan-hint){display:none!important}
 /* Shared presentation polish, December 2026. The existing priority layer keeps
    legacy page styles from overriding these shared component contracts. */
 @layer wq-responsive-priority {
-html#waterquest-site body :is(h1,h2,h3,h4,h5,h6,[role="heading"]),
-html#waterquest-site body :is(h1,h2,h3,h4,h5,h6,[role="heading"]) * {
-  font-family:"Arial Black",Arial,sans-serif!important;
-  font-weight:900!important;
-}
 html body #nav .wq-nav-links > li {display:flex!important;align-items:center!important;}
 html body #nav .wq-nav-links > li > a {
   display:inline-flex!important;align-items:center!important;min-height:44px!important;

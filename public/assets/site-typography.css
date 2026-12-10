@@ -1,0 +1,89 @@
+@import url("/assets/fonts/nunito-reference.css");
+/* Authoritative site typography. Role-based sizes stay identical across templates.
+   The first shared layer wins over legacy template and inline !important rules. */
+@layer wq-responsive-priority {
+ html#waterquest-site {
+  --wq-type-body:"Nunito Sans","Segoe UI",Arial,sans-serif;
+  --wq-type-heading:"Arial Black",Arial,sans-serif;
+  --wq-type-h1:clamp(34px,calc(22px + 3.6vw),72px);
+  --wq-type-h2:clamp(28px,calc(23px + 1.2vw),40px);
+  --wq-type-h3:clamp(22px,calc(20px + .4vw),26px);
+  --wq-type-body-size:16px;
+  --wq-type-small:14px;
+  --wq-type-label:12px;
+  font-size:16px!important;
+ }
+ html#waterquest-site body {
+  --font-body:var(--wq-type-body)!important;--font-b:var(--wq-type-body)!important;
+  --wq-font-body:var(--wq-type-body)!important;--font-mono:var(--wq-type-body)!important;
+  --font-display:var(--wq-type-heading)!important;--font-d:var(--wq-type-heading)!important;
+  --wq-font-display:var(--wq-type-heading)!important;--wq-font-heading:var(--wq-type-heading)!important;
+  font:400 var(--wq-type-body-size)/1.7 var(--wq-type-body)!important;
+ }
+ html#waterquest-site body :is(p,li,a,span,strong,b,em,small,div,td,th,dt,dd,blockquote,address,label,input,select,textarea,button,summary,code,pre,figcaption,svg text) {
+  font-family:var(--wq-type-body)!important;
+ }
+ html#waterquest-site body :is(p,li,td,th,dt,dd,blockquote,address,figcaption) {
+  font-size:var(--wq-type-body-size)!important;line-height:1.7!important;letter-spacing:normal!important;
+ }
+ html#waterquest-site body p {font-weight:400!important;}
+ html#waterquest-site body :is(p,li,td,th,dt,dd,figcaption) :is(a,span,strong,b,em,small) {
+  font-size:inherit!important;line-height:inherit!important;letter-spacing:inherit!important;
+ }
+ html#waterquest-site body :is(h1,h2,h3,h4,h5,h6,[role="heading"]) {
+  font-family:var(--wq-type-heading)!important;font-weight:900!important;
+  line-height:1.25!important;letter-spacing:-.02em!important;overflow-wrap:break-word;
+ }
+ html#waterquest-site body h1 {font-size:var(--wq-type-h1)!important;line-height:1.1!important;letter-spacing:-.035em!important;}
+ html#waterquest-site body h2 {font-size:var(--wq-type-h2)!important;}
+ html#waterquest-site body h3 {font-size:var(--wq-type-h3)!important;}
+ html#waterquest-site body h4 {font-size:20px!important;}
+ html#waterquest-site body h5 {font-size:18px!important;}
+ html#waterquest-site body h6 {font-size:16px!important;}
+ html#waterquest-site body :is(h1,h2,h3,h4,h5,h6,[role="heading"]) * {
+  font-family:inherit!important;font-size:inherit!important;line-height:inherit!important;
+  font-weight:inherit!important;letter-spacing:inherit!important;
+ }
+ /* Compact headings belong to cards and panels, rather than the section scale. */
+ html#waterquest-site body :is(.card:not(.article-body),.article-card:not(.article-body),.related-card,.app-card,.product-card,.wqg-card,.wqx-card,.ind-case,.ind-inputs,.ind-example aside,.er-aside section,.calculator-card,.wqc-card,.toc,.summary-panel,.wqg-start-panel,.wq-selection-panel) :is(h2,h3),
+ html#waterquest-site body .wq-site-footer .wq-footer-brand strong {
+  font-family:var(--wq-type-heading)!important;font-size:22px!important;line-height:1.3!important;letter-spacing:-.015em!important;font-weight:900!important;
+ }
+ html#waterquest-site body :is(.lead,.hero-lead,.hero-desc,.hero-description,.wqr-lead,.wqg-lead,.pcw-lead,.cs-lead,.ind-intro,.section-intro,.section-lead,.wqc-intro) {
+  font-size:clamp(18px,calc(17px + .3vw),20px)!important;line-height:1.65!important;font-weight:400!important;
+ }
+ html#waterquest-site body :is(.eyebrow,.section-label,.label,.wqr-eyebrow,.wqg-kicker,.wqc-kicker,.wq-guide-kicker,.ind-eyebrow,.p-kicker,.er-kicker,.sb-eyebrow,.phc-eyebrow,.pcw-eyebrow,.pc-eyebrow,.cs-kicker,.wql-sheet-label,.pc-spec-label,.spec-cell-label) {
+  font-size:var(--wq-type-label)!important;line-height:1.5!important;font-weight:800!important;letter-spacing:.1em!important;
+ }
+ html#waterquest-site body :is(small,.article-meta,.wql-sheet-meta,.ind-small,.er-optional,.er-section-help,.er-error,.er-help,.wq-source-note,.wq-unit-equivalent,.spec-cell-unit) {
+  font-size:var(--wq-type-small)!important;line-height:1.5!important;letter-spacing:normal!important;
+ }
+ html#waterquest-site body :is(label,input,select,textarea,button,summary,.btn,.button,.wqx-button,.wqr-button,.ind-button,.p-button,.wqg-button,.sb-btn) {
+  font-size:16px!important;line-height:1.5!important;letter-spacing:normal!important;
+ }
+ html#waterquest-site body :is(label,button,summary,.btn,.button,.wqx-button,.wqr-button,.ind-button,.p-button,.wqg-button,.sb-btn) {font-weight:700!important;}
+ html#waterquest-site body :is(.btn,.button,.wqx-button,.wqr-button,.ind-button,.p-button,.wqg-button,.sb-btn,button,summary) :is(span,strong,b) {font-size:inherit!important;line-height:inherit!important;letter-spacing:inherit!important;}
+ html#waterquest-site body :is(.faq-q,.faq-question,.ind-faq summary,.faq-list summary,.wqg-faq-list summary),
+ html#waterquest-site body :is(.faq-q,.faq-question,.ind-faq summary,.faq-list summary,.wqg-faq-list summary) :is(h2,h3,h4,span) {
+  font-family:var(--wq-type-body)!important;font-size:18px!important;line-height:1.5!important;letter-spacing:normal!important;font-weight:700!important;
+ }
+ html#waterquest-site body :is(.spec-cell-val,.hs-num,.stat-value,.metric-value) {font-family:var(--wq-type-heading)!important;font-size:32px!important;line-height:1.2!important;font-weight:900!important;}
+ /* Navigation and footer labels use the same compact scale on every page. */
+ html#waterquest-site body #nav .wq-brand-name {font-family:var(--wq-type-heading)!important;font-size:17px!important;line-height:1.2!important;}
+ html#waterquest-site body #nav .wq-brand-line {font-size:10px!important;line-height:1.4!important;}
+ html#waterquest-site body #nav .wq-nav-links > li > a {font-size:11px!important;line-height:1.4!important;letter-spacing:.025em!important;font-weight:800!important;}
+ html#waterquest-site body #nav .wq-nav-dropdown a {font-size:14px!important;line-height:1.5!important;}
+ html#waterquest-site body .wq-site-footer h2 {font-size:12px!important;line-height:1.5!important;letter-spacing:.1em!important;}
+ html#waterquest-site body .wq-site-footer :is(p,li,a,summary) {font-size:14px!important;line-height:1.7!important;}
+ html#waterquest-site body .wq-site-footer .wq-footer-bottom p {font-size:12px!important;}
+ html#waterquest-site body #wq-newsletter-popup :is(.wq-newsletter-brand,.wq-newsletter-eyebrow,.wq-popup-form) {font-family:var(--wq-type-body)!important;}
+ html#waterquest-site body #wq-newsletter-popup .wq-newsletter-eyebrow {font-size:12px!important;line-height:1.5!important;font-weight:800!important;}
+ @media(max-width:1200px) {
+  html#waterquest-site body #nav .wq-nav-links > li > a {font-size:16px!important;line-height:1.5!important;}
+ }
+ @media print {
+  html#waterquest-site body h1 {font-size:30pt!important;}
+  html#waterquest-site body h2 {font-size:22pt!important;}
+  html#waterquest-site body h3 {font-size:17pt!important;}
+ }
+}

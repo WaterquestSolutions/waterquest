@@ -1,3 +1,4 @@
+import {allowHumanSubmission} from '../../lib/botid-guard.js';
 import { randomUUID } from 'node:crypto';
 import { webforms } from './_webforms.js';
 
@@ -68,10 +69,11 @@ export function acceptedResponse(response, text, returnURL) {
   return response.ok && Boolean(match) && match[1].replace(/\\(.)/g, '$1') === returnURL;
 }
 
-export default async function handler(req, res) {
+export function makeIntakeHandler({env=process.env,fetcher=fetch,verifyBot}={}) {
+ return async function handler(req, res) {
   if (req.method !== 'POST') return reply(res, 405, { ok: false, error: 'method_not_allowed' });
   const origin = req.headers.origin;
-  if (origin && !origins.has(origin)) return reply(res, 403, { ok: false, error: 'origin_not_allowed' });
+  if (origin && !origins.has(origin) && !(env.VERCEL_URL && origin === 'https://' + env.VERCEL_URL)) return reply(res, 403, { ok: false, error: 'origin_not_allowed' });
   if (!(req.headers['content-type'] || '').toLowerCase().startsWith('application/json')) return reply(res, 415, { ok: false, error: 'json_required' });
   let submission;
   try {
@@ -80,8 +82,9 @@ export default async function handler(req, res) {
     submission = prepareSubmission(payload);
   }
   catch (error) { return reply(res, error.message === 'too_large' ? 413 : 400, { ok: false, error: 'invalid_submission' }); }
+  if (!await allowHumanSubmission(req,res,{env,verifyBot})) return;
   try {
-    const response = await fetch('https://crm.zoho.com/crm/WebToLeadForm', {
+    const response = await fetcher('https://crm.zoho.com/crm/WebToLeadForm', {
       method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(15000),
       headers: { 'Content-Type': 'application/x-www-form-urlencoded', Referer: 'https://temporary-turbo-nickel-8xnl9g7.vercel.app/' },
       body: submission.data,
@@ -94,3 +97,6 @@ export default async function handler(req, res) {
     return reply(res, 502, { ok: false, error: 'delivery_not_confirmed', reference: submission.reference });
   }
 }
+
+}
+export default makeIntakeHandler();
