@@ -63,3 +63,56 @@ html body :is(.wq-curve-legend,.wqx-grid,.wqx-fields){grid-template-columns:minm
 html body :is(.wq-diagram-pan-hint){display:none!important}
 }
 }
+
+/* Shared presentation polish, December 2026. The existing priority layer keeps
+   legacy page styles from overriding these shared component contracts. */
+@layer wq-responsive-priority {
+html#waterquest-site body :is(h1,h2,h3,h4,h5,h6,[role="heading"]),
+html#waterquest-site body :is(h1,h2,h3,h4,h5,h6,[role="heading"]) * {
+  font-family:"Arial Black",Arial,sans-serif!important;
+  font-weight:900!important;
+}
+html body #nav .wq-nav-links > li {display:flex!important;align-items:center!important;}
+html body #nav .wq-nav-links > li > a {
+  display:inline-flex!important;align-items:center!important;min-height:44px!important;
+  line-height:1.4!important;box-sizing:border-box!important;
+}
+html body #stainless {background:#0E284A!important;}
+html body #stainless .sb-btn, html body #stainless .sb-btn:is(:hover,:focus-visible) {
+  display:inline-flex!important;align-items:center!important;gap:12px!important;
+  background:#B4232C!important;color:#fff!important;border-color:#B4232C!important;
+  padding:14px 22px!important;border-radius:6px!important;
+}
+html body #stainless .sb-btn svg {color:#fff!important;stroke:currentColor!important;fill:none!important;}
+html body #stainless h2 span {color:#fff!important;}
+html body #armak-air-motors .wq-armak-link {
+  display:inline-block!important;background:transparent!important;border:0!important;
+  color:#00EEFF!important;padding:0!important;margin-top:16px!important;
+  text-decoration:underline!important;text-underline-offset:.2em!important;
+}
+html body #industry-main .ind-diagram {margin:24px 0!important;}
+html body #industry-main .ind-diagram figcaption {
+  font-family:"Nunito Sans","Segoe UI",sans-serif!important;font-size:16px!important;
+  line-height:1.65!important;padding:18px 20px!important;margin:0!important;
+  background:#0E284A!important;color:#fff!important;border:1px solid #36536c!important;
+  border-top:0!important;border-radius:0 0 12px 12px!important;
+}
+html body #engineering-review > .er-help {padding:0 28px 28px!important;margin:16px 0 0!important;}
+html body .wq-footer-contact {margin:24px 0!important;}
+html body .wq-footer-contact a {overflow-wrap:anywhere!important;}
+@media(max-width:700px) {
+ html body .specs-strip-inner {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important;}
+ html body .specs-strip-inner .spec-cell {min-width:0!important;padding:18px 12px!important;border-right:0!important;border-bottom:1px solid #36536c!important;}
+ html body .specs-strip-inner .spec-cell:nth-child(odd) {border-right:1px solid #36536c!important;}
+ html body .specs-strip-inner .spec-cell-label {white-space:normal!important;overflow-wrap:normal!important;letter-spacing:.04em!important;line-height:1.5!important;min-height:3em!important;}
+ html body #engineering-review > .er-help {padding:0 18px 22px!important;}
+}
+}
+@layer wq-responsive-priority {
+@media(min-width:1101px) {
+ html body #nav .wq-header-inner {width:calc(100% - 48px)!important;max-width:1440px!important;gap:18px!important;}
+ html body #nav .wq-nav-links {gap:10px!important;min-width:0!important;}
+ html body #nav .wq-nav-links > li > a {font-size:11px!important;letter-spacing:.025em!important;}
+ html body #nav .wq-nav-links > li:last-child > a {padding-inline:12px!important;}
+}
+}
